@@ -430,95 +430,12 @@ export const Code = styled.pre`
 
 // ── API redesign: before / after ──────────────────────────────────────────────
 
-export const BeforeAfter = styled.div`
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 28px 0;
-
-    .side {
-        background: var(--card);
-        border: 0.5px solid var(--line);
-        border-top: 2px solid var(--berry);
-        border-radius: 14px;
-        padding: 22px 22px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-width: 0;
-    }
-    .side.after { border-top-color: var(--azure); }
-    .kind { font-family: ${mono}; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--berry); }
-    .side.after .kind { color: var(--azure); }
-    h4 { font-family: ${serif}; font-size: 19px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
-    .ep {
-        font-family: ${mono};
-        font-size: 12px;
-        color: var(--ink-soft);
-        background: var(--code-bg);
-        border-radius: 8px;
-        padding: 7px 12px;
-        word-break: break-all;
-    }
-    .ep.more { opacity: 0.55; }
-    ul { margin: 6px 0 0; padding-left: 18px; }
-    li { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 4px; }
-    .side li::marker { color: var(--berry); }
-    .side.after li::marker { color: var(--azure); }
-
-    @media (max-width: ${theme.breakpoints.md}) {
-        grid-template-columns: 1fr;
-    }
-`
-
-export const Endpoints = styled.div`
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 14px;
-
-    .card {
-        background: var(--card);
-        border: 0.5px solid var(--line);
-        border-radius: 12px;
-        padding: 16px 16px 14px;
-        min-width: 0;
-    }
-    .card.placeholder { opacity: 0.5; border-style: dashed; }
-    .ep {
-        display: inline-block;
-        font-family: ${mono};
-        font-size: 11px;
-        color: var(--azure);
-        background: var(--azure-tint);
-        border-radius: 6px;
-        padding: 3px 8px;
-        margin-bottom: 10px;
-        word-break: break-all;
-    }
-    .card.placeholder .ep { color: var(--ink-mute); background: var(--bg-soft); }
-    h5 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
-    p { font-size: 13px; color: var(--ink-soft); line-height: 1.5; margin: 0; }
-
-    @media (max-width: ${theme.breakpoints.md}) {
-        grid-template-columns: 1fr 1fr;
-    }
-`
-
 export const Caption = styled.div`
     font-family: ${mono};
     font-size: 12px;
     letter-spacing: 0.06em;
     color: var(--ink-mute);
     margin-top: 32px;
-`
-
-export const Checklist = styled.ul`
-    margin: 0;
-    padding-left: 18px;
-
-    li { color: var(--ink-soft); margin-bottom: 8px; }
-    li::marker { color: var(--azure); }
 `
 
 // ── Trade-off triad (why / cost / mitigation) ─────────────────────────────────
@@ -811,4 +728,386 @@ export const Footer = styled.footer`
 
     a { color: var(--ink-soft); text-decoration: none; }
     a:hover { color: var(--ink); }
+`
+
+// ══ Lens system ═══════════════════════════════════════════════════════════════
+
+/* Breaks out of the reading column to the wide grid. */
+export const Breakout = styled.div`
+    position: relative;
+    left: 50%;
+    width: min(1064px, calc(100vw - 56px));
+    transform: translateX(-50%);
+`
+
+export const LensBar = styled.div`
+    position: sticky;
+    top: 60px;
+    z-index: 20;
+    width: min(1064px, calc(100vw - 56px));
+    margin-left: calc(50% - min(532px, 50vw - 28px));
+    padding: 12px 0;
+    margin-top: 24px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+
+    .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 0.5px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--card);
+    }
+    button {
+        appearance: none;
+        background: transparent;
+        border: none;
+        border-right: 0.5px solid var(--line);
+        border-bottom: 2px solid transparent;
+        padding: 14px 20px 12px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        color: var(--ink-soft);
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    button:last-child { border-right: none; }
+    button:hover { color: var(--ink); background: var(--bg-soft); }
+    button[aria-selected="true"] {
+        color: var(--ink);
+        background: var(--bg-soft);
+        border-bottom-color: var(--azure);
+    }
+    .idx { font-family: ${mono}; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); }
+    button[aria-selected="true"] .idx { color: var(--azure); }
+    .t { font-family: ${serif}; font-size: 20px; font-weight: 500; line-height: 1.3; }
+    .q { font-size: 12.5px; color: var(--ink-mute); }
+
+    @media (max-width: ${theme.breakpoints.md}) {
+        button { padding: 10px 10px 9px; }
+        .t { font-size: 15px; }
+        .q { display: none; }
+    }
+`
+
+export const LensIntro = styled.div`
+    padding: 56px 0 8px;
+
+    .lede {
+        font-family: ${serif};
+        font-style: italic;
+        font-size: clamp(22px, 3vw, 30px);
+        line-height: 1.35;
+        color: var(--ink);
+    }
+    .sub { color: var(--ink-soft); margin-top: 14px; }
+`
+
+export const Lens = styled.div`
+    animation: lensIn 0.3s ease;
+
+    @keyframes lensIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+    }
+`
+
+/* Generic card grid — tone sets the top rule: azure (decision), berry (cost / risk), mute */
+export const Cards = styled.div<{ $cols?: number }>`
+    display: grid;
+    grid-template-columns: repeat(${p => p.$cols ?? 3}, 1fr);
+    gap: 14px;
+    margin-top: 26px;
+
+    .c {
+        background: var(--card);
+        border: 0.5px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 20px 20px;
+        border-top: 2px solid var(--line-strong);
+        min-width: 0;
+    }
+    .c.azure { border-top-color: var(--azure); }
+    .c.berry { border-top-color: var(--berry); }
+    .c.picked { border: 1px solid var(--azure); background: var(--azure-tint); }
+    .k {
+        font-family: ${mono};
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        margin-bottom: 8px;
+    }
+    .c.azure .k, .c.picked .k { color: var(--azure); }
+    .c.berry .k { color: var(--berry); }
+    h4 { font-family: ${serif}; font-size: 19px; font-weight: 500; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
+    p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 8px; }
+    p:last-child { margin-bottom: 0; }
+    .eg { font-style: italic; color: var(--ink-mute); }
+    ul { margin: 8px 0 0; padding-left: 16px; }
+    li { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 4px; }
+    .big { font-family: ${serif}; font-size: 34px; line-height: 1; color: var(--ink); margin-bottom: 8px; }
+    .c.azure .big { color: var(--azure); }
+
+    @media (max-width: ${theme.breakpoints.md}) {
+        grid-template-columns: 1fr;
+    }
+`
+
+export const Figure = styled.figure`
+    margin: 28px 0 0;
+
+    .frame {
+        border: 0.5px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+    }
+    img { display: block; width: 100%; height: auto; }
+    figcaption {
+        font-family: ${mono};
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        color: var(--ink-mute);
+        margin-top: 10px;
+    }
+`
+
+export const FigRow = styled.div<{ $cols?: number }>`
+    display: grid;
+    grid-template-columns: repeat(${p => p.$cols ?? 2}, 1fr);
+    gap: 16px;
+    align-items: start;
+
+    @media (max-width: ${theme.breakpoints.md}) {
+        grid-template-columns: 1fr;
+    }
+`
+
+export const Split = styled.div`
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+
+    @media (max-width: ${theme.breakpoints.md}) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+`
+
+export const Quote = styled.blockquote`
+    font-family: ${serif};
+    font-style: italic;
+    font-size: clamp(21px, 2.8vw, 28px);
+    line-height: 1.4;
+    color: var(--ink);
+    border-left: 2px solid var(--azure);
+    padding: 4px 0 4px 26px;
+    margin: 36px 0;
+`
+
+export const Takeaway = styled.p`
+    font-family: ${mono};
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 26px 0 0;
+    padding-left: 18px;
+    position: relative;
+
+    &::before { content: "→"; position: absolute; left: 0; color: var(--azure); }
+    strong { color: var(--ink); font-weight: 500; }
+`
+
+export const Table = styled.div`
+    overflow-x: auto;
+    border: 0.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    margin-top: 26px;
+
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 0.5px solid var(--line); }
+    thead th {
+        border-top: none;
+        background: var(--bg-soft);
+        font-family: ${mono};
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        font-weight: 400;
+    }
+    tbody th { font-weight: 500; color: var(--ink); white-space: nowrap; }
+    td { color: var(--ink-soft); line-height: 1.5; }
+    .ours { color: var(--ink); background: var(--azure-tint); }
+    thead .ours { color: var(--azure); }
+`
+
+export const Ladder = styled.ol`
+    list-style: none;
+    padding: 0;
+    margin: 26px auto 0;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 22px;
+
+    li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 20px;
+        background: var(--bg-soft);
+        border-left: 2px solid var(--azure);
+        border-radius: 4px;
+        font-weight: 500;
+        color: var(--ink);
+    }
+    li + li::after {
+        content: "↑";
+        position: absolute;
+        left: 50%;
+        bottom: -21px;
+        color: var(--ink-mute);
+        font-size: 13px;
+    }
+    li.north { background: var(--azure-tint); border: 1px solid var(--azure); color: var(--azure); }
+    li.work { background: var(--card); border: 1px solid var(--azure); }
+    .n { font-family: ${mono}; font-size: 11px; color: var(--azure); }
+    .tag { margin-left: auto; font-family: ${mono}; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mute); font-weight: 400; }
+`
+
+export const Machine = styled.div`
+    margin-top: 26px;
+    border: 0.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    padding: 26px 24px;
+    font-family: ${mono};
+    font-size: 12.5px;
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .s {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--azure);
+        color: var(--azure);
+        background: var(--azure-tint);
+        letter-spacing: 0.06em;
+    }
+    .s.user { border-color: var(--line-strong); color: var(--ink-soft); background: transparent; }
+    .arr { color: var(--ink-mute); }
+    .branches { margin-top: 18px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .b { color: var(--berry); border: 1px dashed var(--berry); border-radius: 8px; padding: 4px 10px; }
+    .note { margin-top: 16px; font-family: ${sans}; font-size: 13.5px; color: var(--ink-mute); }
+`
+
+export const Layers = styled.ol`
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 0.5px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 18px;
+    }
+    li.ux { border: 1px solid var(--azure); background: var(--azure-tint); }
+    .l { font-family: ${mono}; font-size: 13px; color: var(--azure); }
+    h5 { font-size: 15px; font-weight: 500; color: var(--ink); margin: 0; }
+    p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+    .here { font-family: ${mono}; font-size: 11px; color: var(--azure); letter-spacing: 0.08em; }
+`
+
+export const Status = styled.span<{ $s: "shipped" | "partial" | "future" }>`
+    font-family: ${mono};
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    ${p => p.$s === "shipped" ? `color: var(--azure); background: var(--azure-tint);`
+        : p.$s === "partial" ? `color: var(--ink-soft); background: var(--bg-soft); border: 0.5px solid var(--line-strong);`
+        : `color: var(--berry); border: 0.5px dashed var(--berry);`}
+`
+
+export const Axes = styled.ol`
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    border: 0.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    overflow: hidden;
+
+    li {
+        display: grid;
+        grid-template-columns: 34px 1fr auto;
+        gap: 4px 14px;
+        padding: 14px 20px;
+        border-top: 0.5px solid var(--line);
+        align-items: start;
+    }
+    li:first-child { border-top: none; }
+    .n { font-family: ${mono}; font-size: 12px; color: var(--ink-mute); padding-top: 2px; }
+    h5 { font-size: 14.5px; font-weight: 500; color: var(--ink); margin: 0 0 2px; }
+    p { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+`
+
+export const Loop = styled.div`
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 26px;
+
+    .node {
+        background: var(--card);
+        border: 0.5px solid var(--line);
+        border-top: 2px solid var(--line-strong);
+        border-radius: 12px;
+        padding: 18px;
+    }
+    .node.agentic { border: 1px solid var(--azure); border-top-width: 2px; }
+    .k { font-family: ${mono}; font-size: 11px; letter-spacing: 0.12em; color: var(--azure); margin-bottom: 6px; }
+    h5 { font-family: ${serif}; font-size: 19px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+    p { font-family: ${mono}; font-size: 12px; color: var(--ink-soft); margin: 0; }
+    .arr { align-self: center; color: var(--ink-mute); font-size: 18px; }
+
+    @media (max-width: ${theme.breakpoints.md}) {
+        grid-template-columns: 1fr;
+        .arr { transform: rotate(90deg); justify-self: center; }
+    }
+`
+
+export const Wire = styled.div<{ $kind: "inline" | "popup" | "two" }>`
+    height: 150px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    padding: 14px;
+    margin-bottom: 14px;
+    display: grid;
+    gap: 8px;
+    ${p => p.$kind === "two" ? `grid-template-columns: 0.8fr 1.2fr;` : `grid-template-rows: auto 1fr;`}
+
+    .ln { height: 8px; border-radius: 4px; background: var(--line-strong); }
+    .card { border: 1px solid var(--ink-mute); border-radius: 6px; background: var(--card); padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .card .hl { height: 7px; width: 60%; border-radius: 3px; background: var(--azure); }
+    .pop { border-radius: 6px; background: var(--card); box-shadow: 0 6px 18px rgba(0,0,0,0.14); margin: 4px 18px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .col { background: var(--card); border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .bars { flex: 1; display: flex; align-items: flex-end; gap: 4px; }
+    .bars span { flex: 1; background: var(--azure); border-radius: 2px; opacity: 0.8; }
 `
