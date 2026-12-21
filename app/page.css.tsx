@@ -80,8 +80,9 @@ export const FeaturedGrid = styled.div`
   }
 `;
 
-export const FeaturedCard = styled.div`
-  background: var(--card);
+export const FeaturedCard = styled.div<{ $white?: boolean }>`
+  background: ${({ $white }) => ($white ? '#fff' : 'var(--card)')};
+  html.dark & { background: var(--card); }
   border: 1px solid var(--stroke-2);
   border-radius: 12px;
   padding: 28px 32px 26px;
@@ -96,6 +97,17 @@ export const FeaturedCard = styled.div`
 `;
 
 export const FeaturedCardWide = styled(FeaturedCard)``;
+
+// Image frame inside Featured work cards — plain white in light mode
+export const FeaturedMedia = styled.div<{ $ratio: string }>`
+  aspect-ratio: ${({ $ratio }) => $ratio};
+  border-radius: 8px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  padding: 24px;
+  background: #fff;
+  html.dark & { background: var(--raised-2); }
+`;
 
 export const WideCardWrapper = styled.div`
   grid-column: 1 / -1;

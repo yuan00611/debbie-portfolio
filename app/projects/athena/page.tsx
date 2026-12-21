@@ -156,6 +156,7 @@ export default function Athena(){
                                 <S.HighLightList>Introduced Storybook documentation, enabling new engineers to contribute within 1 week</S.HighLightList>
                                 <S.HighLightList>Cut new UI build time from ~2 weeks to 3–4 days (~75% faster)</S.HighLightList>
                             </ul>
+                            <Link href="/projects/athena-design-system" className="inline-block mt-3 text-sm font-medium underline underline-offset-4">Deep dive: four years of design system evolution →</Link>
                             <ImageLightbox
                                 images={[
                                     { src: "/Athena-whitelabel.svg", alt: "White-label design", label: "White-label architecture" },

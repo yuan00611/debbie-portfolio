@@ -31,6 +31,8 @@ Duo-accent, themed to the project's world. Registry of taken palettes:
 | image-captions | sepia `#cf9a67` + ash `#a49bb4` | old photograph |
 | vizwiz | shutter `#e585ad` + silver `#9aa5ad` | darkroom |
 | pv-fleet-explorer | cobalt `#6f97e8` + sun `#f2bb2e` | fleet at noon (duo = the record vs the reviewer's attention; yellow is selection-only, as in the app) |
+| athena-design-system | redline `#f26b4b` + token `#3ec28f` | redline spec on graphite canvas (duo = the gap a designer flags vs the token that closes it) |
+| athena-ai | azure `#6f9bff` + berry `#ff6f91` | midnight console (duo = the decision vs its cost / open gap; hero follows theme) |
 
 (Dark-theme values shown; each has a darker light-theme counterpart tuned for contrast on the light bg.)
 

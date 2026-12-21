@@ -6,7 +6,8 @@ import { IntroOverlay } from "@/components/intro/IntroOverlay";
 import { Navigation } from "@/components/common/navigation/navigation";
 import { CapabilityStrip } from "@/components/hero/CapabilityStrip";
 import * as S from './page.css';
-import AthenaPng from '../public/Athena.png';
+import AthenaChatPng from '../public/Athena-chat.png';
+import AthenaDsCard from '../public/AthenaDS-card.png';
 import DellPng from '../public/Dell.png';
 import LifeLongPng from '../public/LifeLong.png';
 import WwbPng from '../public/WWB.png';
@@ -92,49 +93,80 @@ export default function Home() {
           </S.SecHead>
 
           <S.SecLede>
-            Production systems where clarity had to survive scale — a $4B fintech
-            platform, enterprise data graphs, and healthcare access.
+            Production systems where clarity had to survive scale — the design system and
+            AI chat behind a $4B fintech platform, enterprise data graphs, and healthcare access.
           </S.SecLede>
 
           <S.FeaturedGrid>
-            {/* Athena — wide */}
-            <S.WideCardWrapper>
-              <Link href="/projects/athena">
-                <S.FeaturedCardWide>
-                  <div style={{ aspectRatio: '21/9', borderRadius: '8px', marginBottom: '22px', overflow: 'hidden', background: 'var(--raised-2)', padding: '24px' }}>
+            {/* Athena · Design system — half */}
+            <S.HalfCardWrapper>
+              <Link href="/projects/athena-design-system">
+                <S.FeaturedCard $white>
+                  <S.FeaturedMedia $ratio="4/3">
                     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                       <Image
-                        src={AthenaPng}
-                        alt="Athena Advisory dashboard"
+                        src={AthenaDsCard}
+                        alt="White-label architecture — the same debt dashboard themed for Athena and for Creative Planning"
                         fill
                         placeholder="blur"
                         style={{ objectFit: 'contain' }}
-                        sizes="(max-width: 820px) 100vw, 1024px"
+                        sizes="(max-width: 820px) 100vw, 512px"
                         priority
                       />
                     </div>
-                  </div>
+                  </S.FeaturedMedia>
                   <S.CardTags>
-                    <S.CardTag>Fintech · AI</S.CardTag>
-                    <S.CardTag $neutral>Startup · 0 to 1</S.CardTag>
-                    <S.CardTag $neutral>Senior FE lead</S.CardTag>
+                    <S.CardTag>Design systems</S.CardTag>
+                    <S.CardTag $neutral>Athena · $4B+ AUM fintech</S.CardTag>
                   </S.CardTags>
-                  <S.CardName>Athena Advisory</S.CardName>
+                  <S.CardName>Athena Design System</S.CardName>
                   <S.CardDesc>
-                    Led front-end architecture for a $4B+ AUM AI financial platform — from design
-                    system and data visualizations to a conversational AI interface people trust
-                    with their money.
+                    Four years of keeping design and code in step through designer turnover —
+                    semantic tokens, two brands on one component architecture, and a system
+                    AI can build on safely.
                   </S.CardDesc>
                   <S.CardLink>View case study →</S.CardLink>
-                </S.FeaturedCardWide>
+                </S.FeaturedCard>
               </Link>
-            </S.WideCardWrapper>
+            </S.HalfCardWrapper>
+
+            {/* Athena · AI chat system — half */}
+            <S.HalfCardWrapper>
+              <Link href="/projects/athena-ai">
+                <S.FeaturedCard $white>
+                  <S.FeaturedMedia $ratio="4/3">
+                    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                      <Image
+                        src={AthenaChatPng}
+                        alt="Athena AI chat — conversation alongside a live data panel"
+                        fill
+                        placeholder="blur"
+                        style={{ objectFit: 'contain' }}
+                        sizes="(max-width: 820px) 100vw, 512px"
+                        priority
+                      />
+                    </div>
+                  </S.FeaturedMedia>
+                  <S.CardTags>
+                    <S.CardTag>AI interface</S.CardTag>
+                    <S.CardTag $neutral>Athena · $4B+ AUM fintech</S.CardTag>
+                  </S.CardTags>
+                  <S.CardName>Athena AI Chat</S.CardName>
+                  <S.CardDesc>
+                    A conversational interface people trust with their money — streaming
+                    responses, a live data panel that survives failures, and 24 components
+                    loaded on demand.
+                  </S.CardDesc>
+                  <S.CardLink>View case study →</S.CardLink>
+                </S.FeaturedCard>
+              </Link>
+            </S.HalfCardWrapper>
 
             {/* Dell — half */}
             <S.HalfCardWrapper>
               <Link href="/projects/dell">
-                <S.FeaturedCard>
-                  <div style={{ aspectRatio: '4/3', borderRadius: '8px', marginBottom: '22px', overflow: 'hidden', background: 'var(--raised-2)', padding: '24px' }}>
+                <S.FeaturedCard $white>
+                  <S.FeaturedMedia $ratio="4/3">
                     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                       <Image
                         src={DellPng}
@@ -146,7 +178,7 @@ export default function Home() {
                         priority
                       />
                     </div>
-                  </div>
+                  </S.FeaturedMedia>
                   <S.CardTags>
                     <S.CardTag>Data viz</S.CardTag>
                     <S.CardTag $neutral>UX engineering</S.CardTag>
@@ -164,8 +196,8 @@ export default function Home() {
             {/* LifeLong — half */}
             <S.HalfCardWrapper>
               <Link href="/projects/lifelong">
-                <S.FeaturedCard>
-                  <div style={{ aspectRatio: '4/3', borderRadius: '8px', marginBottom: '22px', overflow: 'hidden', background: 'var(--raised-2)', padding: '24px' }}>
+                <S.FeaturedCard $white>
+                  <S.FeaturedMedia $ratio="4/3">
                     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
                       <Image
                         src={LifeLongPng}
@@ -177,7 +209,7 @@ export default function Home() {
                         priority
                       />
                     </div>
-                  </div>
+                  </S.FeaturedMedia>
                   <S.CardTags>
                     <S.CardTag>Healthcare</S.CardTag>
                     <S.CardTag $neutral>Accessibility · 1st place</S.CardTag>
@@ -192,6 +224,7 @@ export default function Home() {
               </Link>
             </S.HalfCardWrapper>
           </S.FeaturedGrid>
+
         </S.PageSection>
 
         {/* ── Tier 2: A point of view ──────────────────────────────────── */}
